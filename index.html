@@ -4,23 +4,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#090e1b">
   <title>Planos e Projetos</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <h1>Planos e Projetos</h1>
-    <p>Organize suas ideias. Construa seus objetivos.</p>
-  </header>
+  <div class="app-container">
 
-  <main id="app">
-    <section>
-      <h2>Meus projetos</h2>
-      <p>Seu espaço para planejar o futuro.</p>
-    </section>
-  </main>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">◆</span>
+        <h2>MY SPACE</h2>
+      </div>
+
+      <nav>
+        <a href="#" class="active">▦ Visão geral</a>
+        <a href="#projetos">◈ Projetos</a>
+        <a href="#planejamento">◎ Planejamento</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>ORGANIZE SEU FUTURO</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">CENTRAL DE ORGANIZAÇÃO</span>
+          <h1>Planos e Projetos</h1>
+          <p>Transforme suas ideias em realizações.</p>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <span>SEU ESPAÇO DE EVOLUÇÃO</span>
+          <h2>Grandes objetivos começam com pequenos passos.</h2>
+          <p>Organize, acompanhe e realize seus projetos.</p>
+        </div>
+        <div class="welcome-icon">✦</div>
+      </section>
+
+      <section class="stats" id="planejamento">
+        <article class="stat-card">
+          <span>◈</span>
+          <p>Total de projetos</p>
+          <h3 id="totalProjetos">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <span>◉</span>
+          <p>Em andamento</p>
+          <h3 id="andamentoProjetos">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <span>◎</span>
+          <p>Planejamento</p>
+          <h3 id="planejamentoProjetos">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <span>✓</span>
+          <p>Concluídos</p>
+          <h3 id="concluidosProjetos">0</h3>
+        </article>
+      </section>
+
+      <section id="projetos">
+        <div id="app"></div>
+      </section>
+
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>
