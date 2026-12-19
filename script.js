@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const categorias = {
     obras: {
       nome: "Obras e Serviços",
-      icone: "🏗️",
+      icone: "hard-hat",
       campos: [
         ["nome", "Nome da obra ou serviço"],
         ["descricao", "Descrição"],
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     casa: {
       nome: "Casa",
-      icone: "🛋️",
+      icone: "sofa",
       campos: [
         ["nome", "Nome do móvel"],
         ["valor", "Valor previsto", "number"],
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     eletronicos: {
       nome: "Eletrônicos",
-      icone: "💻",
+      icone: "monitor-smartphone",
       campos: [
         ["nome", "Nome do produto"],
         ["valor", "Valor previsto", "number"],
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     cursos: {
       nome: "Cursos",
-      icone: "🎓",
+      icone: "graduation-cap",
       campos: [
         ["nome", "Nome do curso"],
         ["local", "Onde fazer"],
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     automoveis: {
       nome: "Automóveis",
-      icone: "🚗",
+      icone: "car-front",
       campos: [
         ["nome", "Nome"],
         ["modelo", "Modelo"],
@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     pessoal: {
       nome: "Pessoal",
-      icone: "👤",
+      icone: "user-round",
       campos: [
         ["nome", "Nome do item"],
         ["descricao", "Do que se trata"],
@@ -90,6 +90,24 @@ document.addEventListener("DOMContentLoaded", () => {
       style: "currency",
       currency: "BRL"
     });
+
+  // Ícones Lucide
+  function icone(nome, tamanho = 22) {
+    return `
+      <i
+        data-lucide="${nome}"
+        width="${tamanho}"
+        height="${tamanho}"
+        aria-hidden="true"
+      ></i>
+    `;
+  }
+
+  function atualizarIcones() {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
 
   function salvar() {
     localStorage.setItem(
@@ -136,7 +154,9 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="category-grid">
         ${Object.entries(categorias).map(([id, c]) => `
           <button class="category-button" data-cat="${id}">
-            <span>${c.icone}</span>
+            <span class="category-icon">
+              ${icone(c.icone, 26)}
+            </span>
             ${c.nome}
           </button>
         `).join("")}
@@ -144,6 +164,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div id="conteudoCategoria"></div>
     `;
+
+    atualizarIcones();
 
     app.querySelectorAll("[data-cat]").forEach(botao => {
       botao.onclick = () => {
@@ -163,8 +185,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     conteudo.innerHTML = `
       <div class="category-heading">
-        <h2>${c.icone} ${c.nome}</h2>
-        <button id="adicionar">+ Adicionar</button>
+        <h2>
+          ${icone(c.icone, 25)}
+          ${c.nome}
+        </h2>
+        <button id="adicionar">
+          ${icone("plus", 18)}
+          Adicionar
+        </button>
       </div>
 
       <div class="project-list">
@@ -176,11 +204,16 @@ document.addEventListener("DOMContentLoaded", () => {
             ${r.status === "Concluído"
               ? `<p>Pago: ${dinheiro(r.valorPago)}</p>`
               : ""}
-            <button data-detail="${r.indice}">Ver detalhes</button>
+            <button data-detail="${r.indice}">
+              ${icone("eye", 17)}
+              Ver detalhes
+            </button>
           </article>
         `).join("") : "<p>Nenhum registro nesta categoria.</p>"}
       </div>
     `;
+
+    atualizarIcones();
 
     document.getElementById("adicionar").onclick = formulario;
 
@@ -203,7 +236,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const c = categorias[categoriaAtual];
 
     app.innerHTML = `
-      <h2>${c.icone} Novo registro — ${c.nome}</h2>
+      <h2>
+        ${icone(c.icone, 25)}
+        Novo registro — ${c.nome}
+      </h2>
 
       <form id="cadastro">
         ${c.campos.map(([id, titulo, tipo]) => `
@@ -223,15 +259,25 @@ document.addEventListener("DOMContentLoaded", () => {
           <option>Concluído</option>
         </select>
 
-        <button type="submit">Salvar registro</button>
-        <button type="button" id="voltar">Cancelar</button>
+        <button type="submit">
+          ${icone("save", 18)}
+          Salvar registro
+        </button>
+
+        <button type="button" id="voltar">
+          ${icone("arrow-left", 18)}
+          Cancelar
+        </button>
       </form>
     `;
+
+    atualizarIcones();
 
     document.getElementById("cadastro").onsubmit = e => {
       e.preventDefault();
 
       const dados = Object.fromEntries(new FormData(e.target));
+
       const previsto = categoriaAtual === "obras"
         ? Number(dados.orcamento || 0) + Number(dados.valorMateriais || 0)
         : Number(dados.valor || 0);
@@ -259,7 +305,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const r = registros[i];
 
     app.innerHTML = `
-      <h2>${escapar(r.nome)}</h2>
+      <h2>
+        ${icone("clipboard-list", 25)}
+        ${escapar(r.nome)}
+      </h2>
+
       <p><strong>Status:</strong> ${escapar(r.status)}</p>
       <p><strong>Valor previsto:</strong> ${dinheiro(r.valorPrevisto)}</p>
       <p><strong>Valor pago:</strong> ${dinheiro(r.valorPago)}</p>
@@ -271,9 +321,18 @@ document.addEventListener("DOMContentLoaded", () => {
           : ""}
       `).join("")}
 
-      <button id="concluir">Marcar como concluído</button>
-      <button id="voltar">Voltar</button>
+      <button id="concluir">
+        ${icone("check-circle", 18)}
+        Marcar como concluído
+      </button>
+
+      <button id="voltar">
+        ${icone("arrow-left", 18)}
+        Voltar
+      </button>
     `;
+
+    atualizarIcones();
 
     document.getElementById("concluir").onclick = () => {
       const pago = prompt(
@@ -281,10 +340,16 @@ document.addEventListener("DOMContentLoaded", () => {
         r.valorPago
       );
 
-      if (pago === null || pago.trim() === "" || !Number.isFinite(Number(pago)) || Number(pago) < 0) return;
+      if (
+        pago === null ||
+        pago.trim() === "" ||
+        !Number.isFinite(Number(pago)) ||
+        Number(pago) < 0
+      ) return;
 
       registros[i].valorPago = Number(pago);
       registros[i].status = "Concluído";
+
       salvar();
       iniciar();
       mostrarCategoria();
